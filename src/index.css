@@ -1,0 +1,81 @@
+:root {
+  --bg-0: #08070a;
+  --bg-1: #0e0c11;
+  --bg-2: #15121a;
+  --ink: #e8dfd2;
+  --ink-dim: #8a7f72;
+  --ink-faint: #4a4239;
+  --blood: #c8102e;
+  --blood-deep: #7a0c20;
+  --ember: #f5a623;
+  --gold: #d4a857;
+  --str: #d8443c;
+  --agi: #5fb04c;
+  --int: #4ea7d8;
+  --uni: #c98ad6;
+
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--bg-0);
+  font: 16px/1.5 var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100svh;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(200, 16, 46, 0.18), transparent 55%),
+    radial-gradient(ellipse at 110% 110%, rgba(245, 166, 35, 0.08), transparent 50%),
+    linear-gradient(180deg, #0a0810 0%, #050407 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+  height: 100svh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 2px,
+      rgba(255, 255, 255, 0.012) 2px,
+      rgba(255, 255, 255, 0.012) 3px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#root {
+  position: relative;
+  z-index: 3;
+}
